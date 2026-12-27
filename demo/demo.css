@@ -11,5 +11,6 @@
 .demo-note p { margin: 0; text-wrap: balance; }
 .demo-note .btn { flex-shrink: 0; font-size: .85rem; padding: 6px 14px; }
 
-/* These need a real account. */
-#password-form, #signout { display: none; }
+/* The password and signing out need a real account, and sample data needs no backup. */
+#password-form, #export, #signout { display: none; }
+.account .inline { margin: 0; } /* both its buttons are hidden, so leave no gap */

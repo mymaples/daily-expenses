@@ -234,6 +234,10 @@ describe("the demo page", () => {
     assert.match(policy, /connect-src 'none'/);
     assert.doesNotMatch(policy, /unsafe|https?:|\*/);
   });
+  test("hides the password, the CSV backup and signing out", () => {
+    const [, hidden] = read("demo.css").match(/([^{}]*)\{ display: none; \}/);
+    for (const id of ["password-form", "export", "signout"]) assert.match(hidden, new RegExp(`#${id}\\b`));
+  });
   test("is left out of search results", () => {
     assert.match(page, /<meta name="robots" content="noindex">/);
   });
