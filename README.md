@@ -29,6 +29,20 @@ past entries with a removed category get a colour derived from the label. Dark m
 Sign-in uses the email link (free Supabase projects can't customise emails to show a code).
 Set a password in Settings to sign in on other devices, or in an iPhone home-screen app, without email.
 
+## Demo
+[`demo/`](demo) is the app with sample data, for the portfolio: https://mymaples.github.io/daily-expenses/demo/.
+It needs no account and never contacts Supabase. It runs the real `app.js` and `style.css`; `demo/fake-supabase.mjs` stands in for
+the database and keeps each visitor's changes in their own browser tab. The sample data is always dated around today.
+
+After changing the app, run:
+```
+node --test demo/demo.test.mjs
+```
+- If it says the screens differ, copy the changed markup from `index.html` to `demo/index.html`.
+- If `app.js` starts using a new Supabase call, add it to `demo/fake-supabase.mjs`. The tests can't notice this one, so open the demo and try it.
+
+To see it locally, run the app as below and open http://127.0.0.1:8765/demo/.
+
 ## Run locally
 ```
 python -m http.server 8765
