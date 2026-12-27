@@ -10,8 +10,11 @@ function tabStorage() {
   }
 }
 
-const now = new Date();
-const demo = createFakeSupabase({ storage: tabStorage(), seed: () => sampleData(now), day: ymd(now) });
+const demo = createFakeSupabase({
+  storage: tabStorage(),
+  seed: () => sampleData(new Date()),
+  today: () => ymd(new Date()),
+});
 
 window.APP_CONFIG = {}; // app.js reads the Supabase address and key from here; the demo has none
 window.supabase = { createClient: () => demo.client };

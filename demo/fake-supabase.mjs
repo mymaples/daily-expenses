@@ -7,9 +7,9 @@ const USER = { id: "demo", email: "demo@example.com" };
 /**
  * @param storage sessionStorage, or null when the browser refuses it
  * @param seed    returns the data the demo starts with: { settings, expenses }
- * @param day     today; data saved on another day is dropped, because the samples are dated around today
+ * @param today   returns today's date; data last saved on another day is dropped, because the samples are dated around today
  */
-export function createFakeSupabase({ storage, seed, day }) {
+export function createFakeSupabase({ storage, seed, today }) {
   const tables = load() ?? fresh();
 
   function fresh() {
@@ -19,14 +19,14 @@ export function createFakeSupabase({ storage, seed, day }) {
   function load() {
     try {
       const saved = JSON.parse(storage.getItem(KEY));
-      return saved?.day === day ? saved.tables : null;
+      return saved?.day === today() ? saved.tables : null;
     } catch {
       return null; // refused or damaged
     }
   }
   function save() {
     try {
-      storage.setItem(KEY, JSON.stringify({ day, tables }));
+      storage.setItem(KEY, JSON.stringify({ day: today(), tables }));
     } catch { /* refused or full: the changes last until the page is reloaded */ }
   }
 

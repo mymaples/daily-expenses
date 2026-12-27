@@ -86,7 +86,7 @@ const seed = () => ({
     row("jan", "2027-01-01", "09:00"),
   ],
 });
-const start = (storage = tabStorage(), day = "2026-12-27") => createFakeSupabase({ storage, seed, day });
+const start = (storage = tabStorage(), day = "2026-12-27") => createFakeSupabase({ storage, seed, today: () => day });
 
 // The queries below are written the way app.js writes them.
 async function december(client) {
@@ -186,6 +186,16 @@ describe("the stand-in for Supabase", () => {
     const storage = tabStorage();
     await start(storage, "2026-12-27").client.from("expenses").delete().eq("id", "mid");
     assert.equal((await december(start(storage, "2026-12-28").client)).length, 3);
+  });
+
+  test("keeps a change made after midnight in a page opened the day before", async () => {
+    const storage = tabStorage();
+    let day = "2026-12-27";
+    const open = () => createFakeSupabase({ storage, seed, today: () => day }).client;
+    const client = open();
+    day = "2026-12-28";
+    await client.from("expenses").delete().eq("id", "mid");
+    assert.deepEqual(ids(await december(open())), ["late", "early"]);
   });
 
   test("starts again when what it saved is damaged", async () => {
